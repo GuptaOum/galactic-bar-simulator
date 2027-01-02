@@ -116,6 +116,7 @@ body.out-info.out-ctl,body.cmp.out-ctl{--l:0px}body.out-side.out-charts,body.sb.
 @media(min-width:901px) and (min-height:521px) and (pointer:coarse){#story #det{top:50px}#fighelp{inset:40px 0 0}}
 @media(max-width:700px) and (orientation:portrait){#story h2{min-height:0;padding-right:32px;margin-bottom:6px}#story{padding:10px 12px}}
 .h>label>span:has(#oS){padding-right:28px}@media(max-width:700px) and (orientation:portrait){#keys .m{display:none!important}}
+#own{margin:28px 0 8px;border:1px solid var(--line);border-radius:4px;padding:0 14px}#own summary{cursor:pointer;padding:12px 0;font-weight:500;color:#c9ccd2}#own[open]{padding-bottom:8px}#paper #ownb{float:none;position:static;display:block;margin:0 0 14px}#own p{margin-top:0}
 </style>
 </head>
 <body>
@@ -191,8 +192,7 @@ body.out-info.out-ctl,body.cmp.out-ctl{--l:0px}body.out-side.out-charts,body.sb.
 <p>Why bars buckle is still debated. The classic answer is a bending (“firehose”) instability. Li and others argue that vertical resonances drive it. Sellwood &amp; Gerhard find three separate ways for a bar to thicken. <a href="https://arxiv.org/abs/2211.01391">Li and others 2023</a>, <a href="https://arxiv.org/abs/2005.05184">Sellwood &amp; Gerhard 2020</a>, <a href="https://arxiv.org/abs/1906.03916">Łokas 2019</a></p>
 <h3>5. The dark halo and the bar’s turning speed</h3>
 <p>A heavy halo delays a bar, because the disk’s own gravity matters less. A halo of moving particles can also help: the bar hands it spin, slows down and grows stronger. That is why the halo in our recorded galaxies is made of moving particles. In 10 billion years the disk without a bulge loses 37% of its spin and the one with a dense bulge 24%, and the halo takes up nearly all of it. By the end the bars turn at only about 8 and 15 km/s per kpc, which is slow. Our halo starts without spin, holds 7.65 times the disk’s mass and is cut off at 90 to 165 kpc. <a href="https://arxiv.org/abs/astro-ph/0302519">Athanassoula 2003</a>, <a href="https://arxiv.org/abs/1601.03406">Sellwood 2016</a></p>
-<p>In the 10-billion-year GADGET snapshots the stars lose only 2.4% of their spin, and the halo gains it to within 1%. That disk is hotter and thicker, and its bar stays weak.</p>
-<p>The chart “How fast the bar turns” shows where stars keep pace with the bar. That distance is called corotation. Bars normally end inside it. In the 10-billion-year run it lies more than 12 kpc out, off the chart.</p>
+<p>The chart “How fast the bar turns” shows where stars keep pace with the bar. That distance is called corotation. Bars normally end inside it.</p>
 <h3>6. Our code against GADGET-4</h3>
 <p>GADGET-4 is a simulation program many astronomers use. We gave both programs exactly the same starting particles: 200,000 stars and 800,000 halo particles, without a bulge, for 3.5 billion years.</p>
 <div style="overflow-x:auto"><table id="g4t"><thead><tr><th>No bulge</th><th>Our Python code</th><th>GADGET-4</th></tr></thead><tbody>
@@ -212,10 +212,9 @@ body.out-info.out-ctl,body.cmp.out-ctl{--l:0px}body.out-side.out-charts,body.sb.
 <tr><td>The same, dense bulge</td><td>Adds 500,000 moving bulge stars with half the disk’s mass.</td><td>Steady bar from 2.0 billion years. Strength inside 6 kpc at the end 0.50. Biggest bend 0.003 kpc. Thickness 0.27 to 1.03 kpc. Spin lost 24%. Energy changed by 0.03%.</td></tr>
 <tr><td>GADGET-4 simulation, Python against GADGET-4</td><td>A smaller sample of the same kind of galaxy, run by us for 3.5 billion years in both programs from the same start.</td><td>See part 6. Energy in GADGET-4 changed by up to 0.2% without a bulge and 0.6% with one.</td></tr>
 <tr><td>Galaxy lab</td><td>Our own code: seven settings, three runs each with different random stars, for 3.5 billion years. 200,000 disk stars and 800,000 halo particles, plus bulge stars where there is a bulge. You watch the first run of each.</td><td>See part 7. All 21 runs grew a steady bar. Energy changed by 0.06% at most.</td></tr>
-<tr><td>10-billion-year run</td><td>Made only from snapshots of the GADGET N-body simulator, not from our own simulations. From the IIT Kanpur bar-detection project: 1 million stars and 1 million moving dark-matter particles.</td><td>Bar strength passes 0.2 at 8.7 billion years and reaches 0.26 inside 7 kpc (0.28 near 8 kpc). It is a wide, weak bar: the average inside 6 kpc only reaches 0.13. The bend stays at 0.015 kpc or less in all 501 snapshots. The page follows the same 10,000 stars through all of them, with a smooth curve between snapshots, which can be off by about 0.1 kpc near the centre. Gravity is what GADGET itself stored.</td></tr>
 <tr><td>Live sandbox</td><td>2D gravity worked out in your browser, up to 50,000 stars, with a fixed halo and bulge.</td><td>In four test builds energy drifted by at most 0.6% and spin by 0.001%. “Checks” compares your galaxy with three published rules.</td></tr>
 </tbody></table></div>
-<p>“Strength at the end” is the average over the last half billion years, so it can differ a little from the last number on the timeline. Bar strength is A<sub>2</sub>/A<sub>0</sub>, how strongly the stars line up along one direction. For our own runs it is the average inside 6 kpc. For the 10-billion-year run it is the strongest 1 kpc wide ring, because that bar is wide and faint in the middle. Spiral arms raise it too, above all in the first few hundred million years. So for our own runs we only call it a steady bar once the average inside 6 kpc passes 0.2 and never drops below 0.15 again.</p>
+<p>“Strength at the end” is the average over the last half billion years, so it can differ a little from the last number on the timeline. Bar strength is A<sub>2</sub>/A<sub>0</sub>, how strongly the stars line up along one direction. For our own runs it is the average inside 6 kpc. Spiral arms raise it too, above all in the first few hundred million years. So for our own runs we only call it a steady bar once the average inside 6 kpc passes 0.2 and never drops below 0.15 again.</p>
 <h3>How far to trust it</h3>
 <ul><li>The method is a standard one: every star pulls on every other through a fine mesh, with softened gravity and leapfrog time steps. GADGET, the code many astronomers use, solves the same problem with a tree and steps that adapt. <a href="https://arxiv.org/abs/astro-ph/0505010">Springel 2005</a></li>
 <li>Our gravity was checked against the exact sum over all particles: the typical error is 0.5% for disk stars and 0.4% for the halo and bulge. In the sandbox it is about 3.5%.</li>
@@ -223,9 +222,9 @@ body.out-info.out-ctl,body.cmp.out-ctl{--l:0px}body.out-side.out-charts,body.sb.
 <li>The halo and bulge are made of moving particles in the recorded runs, and are fixed in the sandbox. We ran each large galaxy once, so small differences between them may be chance.</li>
 <li>There is no gas, no new stars and no central black hole. Detail finer than about 0.075 kpc is smoothed away in our recorded runs (about 0.4 kpc in the sandbox).</li>
 <li>The sandbox is flat (2D). Bars form there, but cannot buckle.</li>
-<li>Each simulated star stands for many real ones: 50,000 Suns in the large galaxies, 250,000 in the GADGET-4 check and 49,000 in the 10-billion-year run.</li>
-<li>Moments are saved every 6.6 million years (20 in the 10-billion-year run). Between them stars follow a smooth curve. In the innermost 1 kpc stars circle almost that fast, so their paths there are only a sketch.</li>
-<li>Times assume a disk length of 3 kpc and 50 billion Suns of stars. The 10-billion-year run has its own units.</li></ul>
+<li>Each simulated star stands for many real ones: 50,000 Suns in the large galaxies and 250,000 in the GADGET-4 check.</li>
+<li>Moments are saved every 6.6 million years. Between them stars follow a smooth curve. In the innermost 1 kpc stars circle almost that fast, so their paths there are only a sketch.</li>
+<li>Times assume a disk length of 3 kpc and 50 billion Suns of stars.</li></ul>
 <h3>Reading the charts</h3>
 <ul><li><b>The numbers above the timeline.</b> Bar strength is A<sub>2</sub>/A<sub>0</sub>: 0 is round, and above 0.2 we call it a bar. Bend is A<sub>buckle</sub>. Thickness is the typical height of the stars above or below the middle of the disk. Up-down speed is σ<sub>z</sub> ÷ σ<sub>R</sub>. The rate at which the bar turns is also called its pattern speed.</li>
 <li><b>Bar strength by distance and time</b> shows every ring of the disk through the whole run. Early spiral arms appear as short bright patches far out. A steady bar is a band near the centre that stays.</li>
@@ -233,6 +232,14 @@ body.out-info.out-ctl,body.cmp.out-ctl{--l:0px}body.out-side.out-charts,body.sb.
 <li><b>Gravity</b> adds the pull of all the stars, the halo and the bulge. “Only the bar’s part” takes away the average inward pull and leaves the uneven part that pushes stars around.</li>
 <li><b>Circling</b> compares gravity with v² ÷ R, the inward pull needed to turn at the average speed. In a frame that turns with the stars, v² ÷ R is the centrifugal force.</li>
 <li>The glow and brightness in the 3D view are for looks. Use the star density map to compare amounts of stars. Seen from the side, the glow fades so that the disk does not look thicker than it is.</li></ul>
+<details id="own"><summary>Project data: 501 GADGET snapshots</summary>
+<p>This is a separate recording, kept apart from the general simulator. It is made only from 501 snapshots of a GADGET N-body run from the IIT Kanpur bar-detection project, not from our own simulations: 1 million stars and 1 million moving dark-matter particles over 10 billion years.</p>
+<button id="ownb">Open this recording (25 MB)</button>
+<ul><li>Bar strength passes 0.2 at 8.7 billion years and reaches 0.26 inside 7 kpc (0.28 near 8 kpc). It is a wide, weak bar: the average inside 6 kpc only reaches 0.13. So its number on the page is the strongest 1 kpc wide ring, not the average inside 6 kpc.</li>
+<li>The disk is hotter and thicker than in our runs. The bend stays at 0.015 kpc or less in all 501 snapshots.</li>
+<li>The stars lose only 2.4% of their spin, and the halo gains it to within 1%. The distance where stars keep pace with the bar lies more than 12 kpc out, off the chart.</li>
+<li>The page follows the same 10,000 stars through all snapshots, which are 20 million years apart, with a smooth curve between them. That curve can be off by about 0.1 kpc near the centre. Gravity is what GADGET itself stored.</li>
+<li>Each simulated star stands for 49,000 Suns, and the run has its own units.</li></ul></details>
 <!--/S--></dialog>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
 <script type="module" src="app.js"></script>

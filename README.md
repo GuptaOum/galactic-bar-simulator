@@ -12,7 +12,6 @@ Watch a disk of stars grow a bar, compare our own Python code with GADGET-4 on t
 | GADGET-4 simulation | a smaller galaxy of the same kind, run by us in GADGET-4 for 3.5 billion years |
 | Python against GADGET-4 | the same starting particles in both programs, side by side |
 | Galaxy lab | 7 settings, each run three times with different random stars |
-| 10-billion-year run | GADGET snapshots from the IIT Kanpur project, **not** one of our simulations |
 | Live sandbox | 2D gravity worked out in your browser, with a fixed halo and bulge |
 
 Interactive 3D page in `web/`. It is only static files: no server code, nothing to install for visitors.
@@ -159,7 +158,10 @@ These are small simulations: three runs show a trend, not a law. They cover one 
 - Our large dense-bulge galaxy grew a bar, 1 billion years later than the one without a bulge, in one run of each.
 - Part of the disk thickening is numerical (few, heavy stars), see Sellwood 2013.
 - There is no gas, no star formation and no black hole. Colours show where stars began, not their real colour.
-- In the GADGET snapshots the halo has no spin at the start. By 9.78 billion years it has gained the spin the stars lost, to within 1%.
+
+## Project data: 501 GADGET snapshots
+
+Kept apart from the general simulator, and **not** one of our simulations. It is a recording made from 501 snapshots of a GADGET run from the IIT Kanpur bar-detection project. To open it, press "The science" on the page, scroll to the end and open "Project data". In that run the halo has no spin at the start. By 9.78 billion years it has gained the spin the stars lost, to within 1%.
 
 ## Sources
 

@@ -18,7 +18,7 @@ const VIEWS = {
   'lab_q18': { name: 'Warm disk, Q 1.8', file: 'data/lab_q18.bin', more: 'data/lab_q18_more.bin', add: 6000, mb: 11, secs: 60, set: 'lab', extra: true, pair: 'lab' },
   'lab_q24': { name: 'Hot disk, Q 2.4', file: 'data/lab_q24.bin', more: 'data/lab_q24_more.bin', add: 6000, mb: 11, secs: 60, set: 'lab', extra: true, pair: 'lab' },
   'lab_spin': { name: 'Spinning halo', file: 'data/lab_spin.bin', more: 'data/lab_spin_more.bin', add: 6000, mb: 11, secs: 60, set: 'lab', extra: true, pair: 'lab' },
-  'gadget': { name: '10-billion-year run', file: 'data/gadget.bin', more: 'data/gadget_more.bin', mb: 40, secs: 120 },
+  'gadget': { own: true, name: 'Project data: 501 GADGET snapshots', file: 'data/gadget.bin', more: 'data/gadget_more.bin', mb: 40, secs: 120 },
   'sandbox': { name: 'Live sandbox' },
 };
 const nm = k => VIEWS[k].tag ?? VIEWS[k].name, ts_ = r => r.ts ?? r.t;      // ts = the times of the charts and maps, where they are not made for every saved moment
@@ -274,7 +274,7 @@ const ASK = {
 const ask = done => { const a = ASK[[view, vs].sort().join(' ')]; if (!done || !VIEWS[view].set) return a?.[+done] || differs(run, run2); const f = r => r.barAt === null ? 'no steady bar' : `a steady bar from ${r.barAt.toFixed(1)} billion years, final strength ${r.late.toFixed(2)}`; return `${nm(view)}: ${f(run)}. ${nm(vs)}: ${f(run2)}.`; };
 function story() {
   const r = run, S = (h, p, s, src = '') => { if ($('src').textContent !== src) $('src').textContent = src; $('src').hidden = !src; if ($('st').textContent !== h) $('st').textContent = h; if ($('sp').textContent !== p) $('sp').textContent = p; if ($('ss').textContent !== s) $('ss').textContent = s; };
-  const done = !!r && now >= END() - 1e-6, nv = Object.keys(VIEWS).filter(k => !VIEWS[k].extra && !VIEWS[k].sub), nx = nv[nv.indexOf(VIEWS[view].sub ?? view) + 1]; $('nextb').hidden = !(done && nx); if (nx) $('nextb').textContent = 'Next: ' + VIEWS[nx].name; $('nextb').dataset.v = nx ?? ''; $('bendb').hidden = true;
+  const done = !!r && now >= END() - 1e-6, nv = Object.keys(VIEWS).filter(k => !VIEWS[k].extra && !VIEWS[k].sub && !VIEWS[k].own), nx = nv[nv.indexOf(VIEWS[view].sub ?? view) + 1]; $('nextb').hidden = !(done && nx); if (nx) $('nextb').textContent = 'Next: ' + VIEWS[nx].name; $('nextb').dataset.v = nx ?? ''; $('bendb').hidden = true;
   if (run2) { const t = ask(done); if ($('ask').textContent !== t) $('ask').textContent = t; }
   if (VIEWS[view].set === 'lab') {
     S(run2 ? 'Watch both galaxies' : 'Test one idea at a time', run2 ? 'Both start from the same kind of galaxy and only one thing differs. Play to the end, then open Lab and compare the measurements.' : 'This is the standard galaxy. In Lab, pick a question, write down what you expect, and put a changed galaxy beside it.', `Recorded 3D runs: 200,000 disk stars and 800,000 dark-matter particles each, all pulling on each other. ${shown(r).toLocaleString('en')} stars are drawn. Every setting was run three times with different random stars; you watch the first. No gas and no new stars.`, 'Our own simulation, checked against GADGET-4.');
@@ -545,8 +545,8 @@ async function go(v, state = {}) {
     all.forEach(s => s.o.scale.setScalar(.01)); $('load').hidden = true; setPlay(!still && state.t === undefined); if (state.vs ?? VIEWS[v].duo) compare(state.vs ?? VIEWS[v].duo); else { compare(''); detail(); }
   } catch (e) { if (view === v) fail(e, () => go(v, { ...state, force: true })); }
 }
-$('nav').innerHTML = Object.entries(VIEWS).filter(([, v]) => !v.extra && !v.sub).map(([k, v]) => `<button data-v="${k}">${v.name}</button>`).join('');
-{ const o = Object.entries(VIEWS).filter(([, v]) => !v.extra && !v.sub); $('navsel').innerHTML = o.map(([k, v], i) => `<option value="${k}">${v.name} (view ${i + 1} of ${o.length})</option>`).join(''); $('navsel').onchange = e => go(e.target.value); }
+$('nav').innerHTML = Object.entries(VIEWS).filter(([, v]) => !v.extra && !v.sub && !v.own).map(([k, v]) => `<button data-v="${k}">${v.name}</button>`).join('');
+{ const o = Object.entries(VIEWS).filter(([, v]) => !v.extra && !v.sub && !v.own); $('navsel').innerHTML = o.map(([k, v], i) => `<option value="${k}">${v.name} (view ${i + 1} of ${o.length})</option>`).join('') + `<option value="gadget" hidden>${VIEWS.gadget.name}</option>`; $('navsel').onchange = e => go(e.target.value); }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); }; addEventListener('hashchange', () => fromLink());
 $('play').onclick = () => { if (run && !playing && now >= END()) now = 0; setPlay(!playing); };
 $('rate').onclick = () => { const r = [.5, 1, 2, 4]; rate = r[(r.indexOf(rate) + 1) % 4]; $('rate').textContent = 'Speed ' + (rate === .5 ? '½' : rate) + '×'; $('rate').setAttribute('aria-label', 'Playback speed, ' + rate + '×'); };
@@ -611,7 +611,7 @@ const menu = o => { $('pmenu').hidden = !o; $('panels').setAttribute('aria-expan
 $('panels').onclick = () => menu($('pmenu').hidden); $('pmenu').onchange = e => show(e.target.dataset.c, e.target.checked); $('relay').onclick = () => { lay = {}; arrange(); keepLay(); menu(true); };
 addEventListener('pointerdown', e => { if (!$('pmenu').hidden && !e.target.closest('#pmenu,#panels')) menu(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pmenu').hidden) { menu(false); $('panels').focus(); } });
 addEventListener('resize', arrange); wide.addEventListener('change', arrange); arrange();
-$('sci').onclick = () => $('paper').showModal(); $('close').onclick = () => $('paper').close(); $('paper').onclick = e => { if (e.target === $('paper')) $('paper').close(); };
+$('sci').onclick = () => $('paper').showModal(); $('close').onclick = () => $('paper').close(); $('ownb').onclick = () => { $('paper').close(); go('gadget'); }; $('paper').onclick = e => { if (e.target === $('paper')) $('paper').close(); };
 addEventListener('keydown', e => { if (e.code === 'Space' && !/BUTTON|INPUT|SELECT/.test(e.target.tagName)) { e.preventDefault(); $('play').click(); } });
 document.addEventListener('visibilitychange', () => { if (view === 'sandbox') worker?.postMessage({ run: !document.hidden && playing }); });
 const bar_ = c => `<i class="ramp" style="background:linear-gradient(90deg,${c})"></i>`, KEY = [bar_('#ff8047,#ffd49e,#73adff') + 'Orange began near the centre, blue 13 kpc out or more. In a bar they mix.', bar_('#2699ff,#8c8c8c,#ff8026') + 'Blue is 1 kpc or more below the disk, orange 1 kpc or more above.', '', bar_('#2673ff,#9e8c99,#ff731f') + 'Spread of the in-and-out speeds at that distance (velocity dispersion): blue is 20 km/s or less, orange is 120 km/s or more.', bar_([0, .2, .4, .6, .8, 1].map(u => `rgb(${inferno(u * .98)})`).join()) + 'Dark to bright: fewer to more stars along the line of sight. Logarithmic and relative, for the stars drawn. For real units see Maps.'];
