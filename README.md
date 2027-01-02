@@ -17,6 +17,12 @@ Watch a disk of stars grow a bar, compare our own Python code with GADGET-4 on t
 Interactive 3D page in `web/`. It is only static files: no server code, nothing to install for visitors.
 Three.js 0.180.0 and the font load from public CDNs, so visitors need internet.
 
+## Video
+
+[![Video: how a galaxy grows a bar](web/media/how-bars-form.jpg)](https://guptaoum.github.io/galactic-bar-simulator/web/media/how-bars-form.mp4)
+
+A 100-second motion graphic on how bars form (click the picture to play, no sound). Its simulated scenes come from separate, simpler runs: a flat disk in a fixed halo. See [VIDEO_SOURCES.md](VIDEO_SOURCES.md).
+
 ## Open it on this computer
 
 A page like this cannot be opened by double-clicking. Start a small local file server, then open http://localhost:8123
@@ -37,6 +43,7 @@ Upload the contents of `web/` to any static host.
 |---|---|
 | `web/index.html` | page, styling, science text |
 | `web/app.js` | 3D drawing (Three.js + GLSL shaders), timeline, controls |
+| `web/media/` | the video and its cover picture |
 | `web/unpack.js` | downloads and unpacks the recorded runs in a background thread |
 | `web/engine.js`, `web/worker.js` | live gravity for the sandbox |
 | `web/data/*.bin` | recorded runs (gzip, 16-bit positions and density maps) |
