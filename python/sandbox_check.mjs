@@ -1,0 +1,5 @@
+// node sandbox_check.mjs '{"Q":1.1}'  -> rules of thumb at the start, then the bar and the drift of energy and spin over 2.5 billion years
+import { Galaxy } from '../web/engine.js';
+const g = new Galaxy(JSON.parse(process.argv[2])); g.step(161); const r = g.rules(g.profile()), a = g.conserved(); let E = 0, L = 0, hit = null, ph = null, om = [];
+for (let i = 0; i < 114; i++) { g.step(20); const b = g.bar(); if (hit === null && b.A2 > .2) hit = b.t; if (i % 6 === 5) { const c = g.conserved(); E = Math.max(E, Math.abs((c.E - a.E) / a.K)); L = Math.max(L, Math.abs(c.L / a.L - 1)); } if (ph !== null && i > 90) { let d = b.phase - ph; d -= Math.PI * Math.round(d / Math.PI); om.push(d / 2 * 89.3); } ph = b.phase; }
+const o = om.reduce((x, y) => x + y) / om.length; console.log(process.argv[2], `Q ${r.Q.toFixed(2)} Fb ${r.Fb.toFixed(2)} eps ${r.eps.toFixed(2)} X ${r.X.toFixed(2)}`, `| A2 ${g.bar().A2.toFixed(2)} >0.2 at ${hit?.toFixed(2)}`, `| length ${g.barLength()} kpc, ${o.toFixed(0)} km/s/kpc`, `| energy drift ${(100 * E).toFixed(2)}% of motion, spin ${(100 * L).toFixed(3)}%`);
